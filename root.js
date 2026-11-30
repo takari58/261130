@@ -111,6 +111,8 @@ const params =
 const targetSpot =
     params.get("spot");
 
+let startFromSearch = false;
+
 const goals = [
     //カテゴリー：観光、グルメ、交通、公共施設
     {
@@ -337,6 +339,7 @@ goals.forEach(goal => {
         targetSpot &&
         goal.name === targetSpot
     ){
+        startFromSearch = true;
         selectedGoal = goal;
         setTimeout(()=>{
             map.setView([goal.lat,goal.lng],18);
@@ -784,14 +787,13 @@ document
                     lat: lat,
                     lng: lng
                 };
+                if(!startFromSearch){
+                    map.setView([lat,lng],18);
+                }
                 updateCurrentMarker(
                     lat,
                     lng,
                     position.coords.accuracy
-                );
-                map.setView(
-                    [lat, lng],
-                    17
                 );
             },
             function(error) {
