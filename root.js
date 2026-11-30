@@ -41,7 +41,9 @@ navigator.geolocation.getCurrentPosition(
     function(position) {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
-        map.setView([lat, lng], 18);
+        if(!targetSpot){
+            map.setView([lat,lng],18);
+        }
         updateCurrentMarker(lat,lng,position.coords.accuracy);
     }
 );
