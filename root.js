@@ -57,7 +57,7 @@ navigator.geolocation.getCurrentPosition(
         if(!startFromSearch){
             map.setView( [lat,lng],18);
         }
-        //updateCurrentMarker(lat,lng,position.coords.accuracy);
+        updateCurrentMarker(lat,lng,position.coords.accuracy);
     }
 );
 
