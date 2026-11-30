@@ -435,9 +435,9 @@ function startNavigation(goal) {
             );
             if(inCompassMode){
                 map.setView(
-                    /*[myLat,myLng],
+                    [myLat,myLng],
                     map.getZoom(),
-                    {animate:false}*/
+                    {animate:false}
                 );
             }
             if (selectedGoal) {
