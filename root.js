@@ -51,25 +51,13 @@ navigator.geolocation.getCurrentPosition(
 */
 navigator.geolocation.getCurrentPosition(
     function(position) {
-        const lat =
-            position.coords.latitude;
-        const lng =
-            position.coords.longitude;
-        currentPosition = {
-            lat: lat,
-            lng: lng
-        };
+        const lat =position.coords.latitude;
+        const lng =position.coords.longitude;
+        currentPosition = {lat: lat,lng: lng};
         if(!startFromSearch){
-            map.setView(
-                [lat,lng],
-                18
-            );
+            map.setView( [lat,lng],18);
         }
-        updateCurrentMarker(
-            lat,
-            lng,
-            position.coords.accuracy
-        );
+        //updateCurrentMarker(lat,lng,position.coords.accuracy);
     }
 );
 
