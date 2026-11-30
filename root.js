@@ -36,6 +36,16 @@ map.on("zoomend rotate",() => {
 
 console.log("touchRotate =",map.touchRotate);
 
+const params =
+    new URLSearchParams(
+        location.search
+    );
+
+const targetSpot =
+    params.get("spot");
+
+let startFromSearch = !!targetSpot;
+
 //初期位置を現在地に
 /*
 navigator.geolocation.getCurrentPosition(
@@ -105,16 +115,6 @@ document
         }
     }
 );
-
-const params =
-    new URLSearchParams(
-        location.search
-    );
-
-const targetSpot =
-    params.get("spot");
-
-let startFromSearch = false;
 
 const goals = [
     //カテゴリー：観光、グルメ、交通、公共施設
