@@ -63,7 +63,7 @@ navigator.geolocation.getCurrentPosition(
                 };
                 //直接マップに来た場合
                 if(!startFromSearch){
-                        document.getElementById("info").innerHTML="GPS";
+                        //document.getElementById("info").innerHTML="GPS";
                         map.setView([lat,lng],18);
                 }
                 updateCurrentMarker(lat,lng,position.coords.accuracy);
