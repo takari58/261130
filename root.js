@@ -50,7 +50,7 @@ console.log("touchRotate =",map.touchRotate);
 //現在地取得
 navigator.geolocation.getCurrentPosition(
         function(position){
-                document.getElementById("info").innerHTML="GPS";
+                document.getElementById("info").innerHTML="GPS"+startFromSearch;
                 //緯度経度取得
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
