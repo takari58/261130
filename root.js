@@ -67,6 +67,7 @@ navigator.geolocation.getCurrentPosition(
                         map.setView([lat,lng],18);
                 }
                 updateCurrentMarker(lat,lng,position.coords.accuracy);
+                console.log("center=",map.getCenter());
         }
 );
 
@@ -342,11 +343,13 @@ goals.forEach(goal => {
     ){
         startFromSearch = true;
         selectedGoal = goal;
-        setTimeout(()=>{
+        /*setTimeout(()=>{
             document.getElementById("info").innerHTML ="TARGET";
             map.setView([goal.lat,goal.lng],18);
             marker.openPopup();
-        },500);
+        },500);*/
+        map.setView([goal.lat,goal.lng],18);
+        marker.openPopup();
     }
     
     marker.bindPopup(`
@@ -515,7 +518,7 @@ function updateCurrentMarker(lat,lng,accuracy) {
             }
         ).addTo(map);
         currentMarker.bindPopup("📍 現在地")
-        currentMarker.openPopup();
+        //currentMarker.openPopup();
     }
 
     // 2回目以降
