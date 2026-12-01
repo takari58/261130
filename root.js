@@ -82,7 +82,6 @@ L.tileLayer(
 
 photoLayer.addTo(map);
 
-let isPhotoMode = true;
 document
 .getElementById("layerButton")
 .addEventListener(
