@@ -334,17 +334,7 @@ goals.forEach(goal => {
         }
     );
 
-    marker.addTo(map);
-    if(
-        targetSpot &&
-        goal.name === targetSpot
-    ){
-        startFromSearch = true;
-        selectedGoal = goal;
-        map.setView([goal.lat,goal.lng],18);
-        marker.openPopup();
-    }
-    
+    marker.addTo(map);    
     marker.bindPopup(`
         <div class="popup">
             <div class="popup-icon">
@@ -364,6 +354,15 @@ goals.forEach(goal => {
             </button>
         </div>
     `);
+    if(
+        targetSpot &&
+        goal.name === targetSpot
+    ){
+        startFromSearch = true;
+        selectedGoal = goal;
+        map.setView([goal.lat,goal.lng],18);
+        marker.openPopup();
+    }
 
     marker.on("click", function() {
 
