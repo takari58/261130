@@ -66,7 +66,7 @@ navigator.geolocation.getCurrentPosition(
                         //document.getElementById("info").innerHTML="GPS";
                         map.setView([lat,lng],18);
                 }
-                //updateCurrentMarker(lat,lng,position.coords.accuracy);
+                updateCurrentMarker(lat,lng,position.coords.accuracy);
         }
 );
 
