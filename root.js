@@ -48,7 +48,7 @@ map.on("zoomend rotate",() => {
 console.log("touchRotate =",map.touchRotate);
 
 //初期位置を現在地に
-navigator.geplocation.getCurrentPosition(
+navigator.geolocation.getCurrentPosition(
         function(position){
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
@@ -59,7 +59,7 @@ navigator.geplocation.getCurrentPosition(
                 if(!startFromSearch){
                         map.setView([lat,lng],18);
                 }
-                updataCurrentMarker(lat,lng,position.coords.accuracy);
+                updateCurrentMarker(lat,lng,position.coords.accuracy);
         }
 );
 
