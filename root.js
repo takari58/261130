@@ -343,7 +343,7 @@ goals.forEach(goal => {
         startFromSearch = true;
         selectedGoal = goal;
         setTimeout(()=>{
-            document.getElementById("info").innerHTML ="TARGET";
+            //document.getElementById("info").innerHTML ="TARGET";
             map.setView([goal.lat,goal.lng],18);
             marker.openPopup();
         },500);
@@ -431,7 +431,7 @@ function startNavigation(goal) {
     // 現在地を監視
     watchId = navigator.geolocation.watchPosition(
         function(position) {
-            document.getElementById("info").innerHTML="WATCH";
+            //document.getElementById("info").innerHTML="WATCH";
             const myLat = position.coords.latitude;
             const myLng = position.coords.longitude;
             const accuracy = position.coords.accuracy;
@@ -445,7 +445,7 @@ function startNavigation(goal) {
                 accuracy
             );
             if(inCompassMode){
-                document.getElementById("info").innerHTML="COMPASS";
+                //document.getElementById("info").innerHTML="COMPASS";
                 map.setView(
                     [myLat,myLng],
                     map.getZoom(),
