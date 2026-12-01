@@ -509,7 +509,7 @@ function updateCurrentMarker(lat,lng,accuracy) {
             }
         ).addTo(map);
         currentMarker.bindPopup("📍 現在地")
-        currentMarker.openPopup();
+        //currentMarker.openPopup();
     }
 
     // 2回目以降
