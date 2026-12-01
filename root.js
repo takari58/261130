@@ -103,13 +103,14 @@ document
             this.textContent = "🗺️";
         }
         isPhotoMode = !isPhotoMode;
+        /*
         if(selectedGoal && currentPosition){
             showRoute(
                 currentPosition.lat,
                 currentPosition.lng,
                 selectedGoal
             );
-        }
+        }*/
     }
 );
 
