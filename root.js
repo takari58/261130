@@ -47,16 +47,20 @@ map.on("zoomend rotate",() => {
 
 console.log("touchRotate =",map.touchRotate);
 
-//初期位置を現在地に
+//現在地取得
 navigator.geolocation.getCurrentPosition(
         function(position){
+                //緯度経度取得
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
+                //取得した緯度経度の一時保管→locationButton用
                 currentPosition = {
                         lat:lat,
                         lng:lng
                 }
+                //直接マップに来た場合
                 if(!startFromSearch){
+                        document.getElementById("info").innerHTML="GPS";
                         map.setView([lat,lng],18);
                 }
                 updateCurrentMarker(lat,lng,position.coords.accuracy);
@@ -336,6 +340,7 @@ goals.forEach(goal => {
         startFromSearch = true;
         selectedGoal = goal;
         setTimeout(()=>{
+            document.getElementById("info").innerHTML ="TARGET";
             map.setView([goal.lat,goal.lng],18);
             marker.openPopup();
         },500);
@@ -423,12 +428,9 @@ function startNavigation(goal) {
     // 現在地を監視
     watchId = navigator.geolocation.watchPosition(
         function(position) {
-            const myLat =
-                position.coords.latitude;
-            const myLng =
-                position.coords.longitude;
-            const accuracy =
-                position.coords.accuracy;
+            const myLat = position.coords.latitude;
+            const myLng = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
             currentPosition = {
                 lat: myLat,
                 lng: myLng
@@ -439,6 +441,7 @@ function startNavigation(goal) {
                 accuracy
             );
             if(inCompassMode){
+                document.getElementById("info").innerHTML="COMPASS";
                 map.setView(
                     [myLat,myLng],
                     map.getZoom(),
@@ -771,10 +774,8 @@ document
         // 現在地取得
         navigator.geolocation.getCurrentPosition(
             function(position) {
-                const lat =
-                    position.coords.latitude;
-                const lng =
-                    position.coords.longitude;
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
                 currentPosition = {
                     lat: lat,
                     lng: lng
