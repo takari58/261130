@@ -683,6 +683,8 @@ async function showRoute(
                 </div>
                 <div class="route-message">
                     🧭 画面の線に沿って進んでください<br>
+                </div>
+                <div class="attention">
                     ※実際の道路状況や交通規制に従ってご移動ください<br>
                     Please follow actual traffic regulations and road conditions.
                 </div>
