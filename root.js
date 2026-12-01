@@ -16,8 +16,19 @@ let selectedGoal = null;
 let currentPosition = null;
 
 let inCompassMode = false;
+let isPhotoMode = true;
 
 const markers = [];
+
+const params =
+    new URLSearchParams(
+        location.search
+    );
+
+const targetSpot =
+    params.get("spot");
+
+let startFromSearch = !!targetSpot;
 
 console.log(map);
 //map.touchRotate.enable();
@@ -36,39 +47,20 @@ map.on("zoomend rotate",() => {
 
 console.log("touchRotate =",map.touchRotate);
 
-const params =
-    new URLSearchParams(
-        location.search
-    );
-
-const targetSpot =
-    params.get("spot");
-
-let startFromSearch = !!targetSpot;
-
 //初期位置を現在地に
-/*
-navigator.geolocation.getCurrentPosition(
-    function(position) {
-        const lat = position.coords.latitude;
-        const lng = position.coords.longitude;
-        if(!targetSpot){
-            map.setView([lat,lng],18);
+navigator.geplocation.getCurrentPosition(
+        function(position){
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                currentPosition = {
+                        lat:lat,
+                        lng:lng
+                }
+                if(!startFromSearch){
+                        map.setView([lat,lng],18);
+                }
+                updataCurrentMarker(lat,lng,position.coords.accuracy);
         }
-        updateCurrentMarker(lat,lng,position.coords.accuracy);
-    }
-);
-*/
-navigator.geolocation.getCurrentPosition(
-    function(position) {
-        const lat =position.coords.latitude;
-        const lng =position.coords.longitude;
-        currentPosition = {lat: lat,lng: lng};
-        if(!startFromSearch){
-            map.setView( [lat,lng],18);
-        }
-        updateCurrentMarker(lat,lng,position.coords.accuracy);
-    }
 );
 
 const osmLayer =
@@ -347,8 +339,6 @@ goals.forEach(goal => {
         setTimeout(()=>{
             map.setView([goal.lat,goal.lng],18);
             marker.openPopup();
-            //目的地までの道案内
-            //startNavigation(goal);
         },500);
     }
     
