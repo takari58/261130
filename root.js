@@ -429,7 +429,7 @@ function startNavigation(goal) {
     // 現在地を監視
     watchId = navigator.geolocation.watchPosition(
         function(position) {
-            document.getElementById("info")innerHTML="WATCH";
+            document.getElementById("info").innerHTML="WATCH";
             const myLat = position.coords.latitude;
             const myLng = position.coords.longitude;
             const accuracy = position.coords.accuracy;
