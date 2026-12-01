@@ -51,7 +51,7 @@ console.log("touchRotate =",map.touchRotate);
 //現在地取得
 navigator.geolocation.getCurrentPosition(
         function(position){
-                //document.getElementById("info").innerHTML="GPS"+startFromSearch;
+                document.getElementById("info").innerHTML="GPS"+startFromSearch;
                 alert("startFromSearch="+startFromSearch);
                 //緯度経度取得
                 const lat = position.coords.latitude;
@@ -63,7 +63,7 @@ navigator.geolocation.getCurrentPosition(
                 };
                 //直接マップに来た場合
                 if(!startFromSearch){
-                        //document.getElementById("info").innerHTML="GPS";
+                        document.getElementById("info").innerHTML="GPS";
                         map.setView([lat,lng],18);
                 }
                 updateCurrentMarker(lat,lng,position.coords.accuracy);
@@ -343,7 +343,7 @@ goals.forEach(goal => {
         startFromSearch = true;
         selectedGoal = goal;
         setTimeout(()=>{
-            //document.getElementById("info").innerHTML ="TARGET";
+            document.getElementById("info").innerHTML ="TARGET";
             map.setView([goal.lat,goal.lng],18);
             marker.openPopup();
         },500);
