@@ -131,11 +131,6 @@ header h1 {
     color: #666;
     font-size: 10px;
 }
-.attention{
-    margin-top: 3px;
-    color: #666;
-    font-size: 8px;
-}
 .route-error {
     color: #e74c3c;
     font-weight: bold;
