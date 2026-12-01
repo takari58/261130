@@ -24,7 +24,7 @@ const params =
     new URLSearchParams(
         location.search
     );
-//alert(location.search);
+alert(location.search);
 
 const targetSpot =
     params.get("spot");
@@ -52,7 +52,7 @@ console.log("touchRotate =",map.touchRotate);
 navigator.geolocation.getCurrentPosition(
         function(position){
                 //document.getElementById("info").innerHTML="GPS"+startFromSearch;
-                //alert("startFromSearch="+startFromSearch);
+                alert("startFromSearch="+startFromSearch);
                 //緯度経度取得
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
