@@ -50,6 +50,7 @@ console.log("touchRotate =",map.touchRotate);
 //現在地取得
 navigator.geolocation.getCurrentPosition(
         function(position){
+                document.getElementById("info").innerHTML="GPS";
                 //緯度経度取得
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
@@ -428,6 +429,7 @@ function startNavigation(goal) {
     // 現在地を監視
     watchId = navigator.geolocation.watchPosition(
         function(position) {
+            document.getElementById("info")innerHTML="WATCH";
             const myLat = position.coords.latitude;
             const myLng = position.coords.longitude;
             const accuracy = position.coords.accuracy;
